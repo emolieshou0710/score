@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>中国路桥吉尔吉斯巴尔斯空-别迭里口岸公路项目总指挥部 | 员工履职评价结果</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: #edf2f7;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1700px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #b2221c;
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+        }
+        .sub {
+            color: #2c5f8a;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, #b2221c, #e2b53c, #b2221c);
+            width: 80px;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+        }
+        .btn-clear {
+            background: #ef4444;
+            border: none;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-clear:hover {
+            background: #dc2626;
+            transform: scale(0.97);
+        }
+        .btn-clear:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .refresh-time {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            text-align: right;
+            margin-bottom: 1rem;
+        }
+        .results-table {
+            background: white;
+            border-radius: 1.5rem;
+            overflow-x: auto;
+            box-shadow: 0 8px 20px -8px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+        th {
+            background: #1e3a4d;
+            color: white;
+            padding: 1rem 0.6rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        td {
+            padding: 0.8rem 0.6rem;
+            border-bottom: 1px solid #eef2f6;
+            color: #1f2937;
+            font-size: 0.8rem;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover {
+            background: #f8fafc;
+        }
+        .rank-col {
+            width: 50px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .name-col {
+            font-weight: 600;
+        }
+        .dept-col {
+            color: #4b5563;
+        }
+        .dimension-col {
+            min-width: 200px;
+        }
+        .dimension-scores {
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+        .dimension-item {
+            margin: 0.1rem 0;
+        }
+        .dimension-label {
+            color: #6c757d;
+        }
+        .dimension-value {
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        .score-col {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #b2221c;
+            text-align: center;
+        }
+        .grade-col {
+            text-align: center;
+            font-weight: 700;
+        }
+        .grade-excellent {
+            color: #15803d;
+            background: #dcfce7;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+        .grade-good {
+            color: #0369a1;
+            background: #e0f2fe;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+        .grade-pass {
+            color: #b45309;
+            background: #ffedd5;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+        .grade-fail {
+            color: #b91c1c;
+            background: #fee2e2;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+        .vote-counts {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .vote-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 20px;
+            background: #f1f5f9;
+        }
+        .vote-badge.leader {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .vote-badge.department {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        .vote-badge.staff {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: #9ca3af;
+        }
+        .summary-bar {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.8rem 1.5rem;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .summary-item {
+            font-size: 0.85rem;
+        }
+        .summary-value {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #b2221c;
+            margin-left: 0.3rem;
+        }
+        .formula-footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-top: 1.5rem;
+            padding: 0.8rem;
+            background: #fef9e3;
+            border-radius: 1rem;
+            border-left: 4px solid #e2b53c;
+        }
+        .grade-legend {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6c757d;
+            margin-top: 0.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .grade-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #9ca3af;
+            margin-top: 1rem;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1f2937;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .toast-msg.show {
+            opacity: 1;
+        }
+        @media (max-width: 1000px) {
+            th, td {
+                padding: 0.5rem 0.3rem;
+                font-size: 0.7rem;
+            }
+            .dimension-scores {
+                font-size: 0.65rem;
+            }
+            .score-col {
+                font-size: 0.85rem;
+            }
+            h1 {
+                font-size: 1rem;
+            }
+            .vote-badge {
+                font-size: 0.55rem;
+                padding: 0.1rem 0.3rem;
+            }
+            .summary-item {
+                font-size: 0.7rem;
+            }
+            .summary-value {
+                font-size: 0.9rem;
+            }
+            .formula-footer {
+                font-size: 0.65rem;
+            }
+            .grade-excellent, .grade-good, .grade-pass, .grade-fail {
+                font-size: 0.65rem;
+                padding: 0.15rem 0.6rem;
+            }
+            .grade-legend {
+                font-size: 0.6rem;
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>中国路桥吉尔吉斯巴尔斯空-别迭里口岸公路项目总指挥部</h1>
+        <div class="sub">员工履职评价结果</div>
+        <div class="divider"></div>
+    </div>
+    
+    <div class="toolbar">
+        <button class="btn-clear" id="clearAllBtn">🗑️ 清空所有数据</button>
+    </div>
+    <div class="refresh-time" id="refreshTime">数据实时同步中...</div>
+    
+    <div class="results-table">
+        <table id="resultTable">
+            <thead>
+                <tr>
+                    <th class="rank-col">排名</th>
+                    <th>姓名</th>
+                    <th>部门</th>
+                    <th class="dimension-col">各评价维度加权得分</th>
+                    <th>评价人数</th>
+                    <th class="score-col">总分</th>
+                    <th class="grade-col">等级</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr><td colspan="7" class="no-data">加载中...</td></tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="summary-bar">
+        <div class="summary-item">📊 已评价员工: <span class="summary-value" id="votedCount">0</span></div>
+        <div class="summary-item">📝 总评价次数: <span class="summary-value" id="totalVotes">0</span></div>
+        <div class="summary-item">⭐ 全员平均分: <span class="summary-value" id="avgScore">0</span></div>
+        <div class="summary-item">🏆 最高分: <span class="summary-value" id="highestScore">--</span></div>
+    </div>
+    
+    <div class="formula-footer">
+        📐 最终得分 = 领导平均分 × 40% + 部门长平均分 × 30% + 普通员工平均分 × 30%
+    </div>
+    
+    <div class="grade-legend">
+        <span class="grade-legend-item"><span class="grade-excellent" style="display:inline-block; padding:0.1rem 0.5rem;">优秀</span> 90-100分</span>
+        <span class="grade-legend-item"><span class="grade-good" style="display:inline-block; padding:0.1rem 0.5rem;">良好</span> 80-89分</span>
+        <span class="grade-legend-item"><span class="grade-pass" style="display:inline-block; padding:0.1rem 0.5rem;">合格</span> 70-79分</span>
+        <span class="grade-legend-item"><span class="grade-fail" style="display:inline-block; padding:0.1rem 0.5rem;">待改进</span> 70分以下</span>
+    </div>
+    
+    <footer>数据实时同步 · 每次投票即时更新</footer>
+</div>
+<div id="toastMsg" class="toast-msg"></div>
+
+<script type="module">
+    // ========== Firebase 配置 ==========
+    const firebaseConfig = {
+        apiKey: "AIzaSyBu57UCpbKdMFa3nnbyR_MHzWWot8ffHcw",
+        authDomain: "score-system-cfbed.firebaseapp.com",
+        projectId: "score-system-cfbed",
+        storageBucket: "score-system-cfbed.firebasestorage.app",
+        messagingSenderId: "259922873912",
+        appId: "1:259922873912:web:d073f957132fc300c620cd",
+        measurementId: "G-2672W1ZYG8"
+    };
+    // ==================================
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const votesQuery = query(collection(db, "votes"), orderBy("timestamp", "desc"));
+
+    // 权重配置
+    const WEIGHTS = {
+        leader: 0.40,
+        department: 0.30,
+        staff: 0.30
+    };
+
+    // 等级评定函数
+    function getGrade(score) {
+        if (score === null || score === undefined) return { text: '暂无', className: '' };
+        if (score >= 90) return { text: '优秀', className: 'grade-excellent' };
+        if (score >= 80) return { text: '良好', className: 'grade-good' };
+        if (score >= 70) return { text: '合格', className: 'grade-pass' };
+        return { text: '待改进', className: 'grade-fail' };
+    }
+
+    // ========== 员工列表（合并综合办，仅删除前指综合办的刘平） ==========
+    const EMPLOYEES = {
+        project_leader: {
+            label: "项目领导",
+            employees: [
+                { value: "caiyu", label: "蔡煜" },
+                { value: "jiaqijun", label: "贾其军" },
+                { value: "wangchong", label: "王冲" },
+                { value: "chengxiaolai", label: "程晓来" },
+                { value: "zuodongrui_leader", label: "左东瑞" },
+                { value: "liuping_leader", label: "刘平" }
+            ]
+        },
+        general_office: {
+            label: "综合办",
+            employees: [
+                // 原首都综合办
+                { value: "jiezhen", label: "洁珍" },
+                { value: "wumin", label: "吴敏" },
+                { value: "liuju", label: "刘炬" },
+                { value: "jiaka", label: "加卡（本地员工）" },
+                { value: "zhouming", label: "周明" },
+                { value: "sundaifu", label: "孙代富" },
+                // 原前指综合办（已删除刘平）
+                { value: "zhaojunbo", label: "赵俊博" },
+                { value: "yuaancheng", label: "喻安成" },
+                { value: "lixin", label: "李欣（本地员工）" },
+                { value: "xiaolan", label: "小兰（本地员工）" },
+                { value: "caoxiongtao", label: "曹雄涛" }
+            ]
+        },
+        design_research: {
+            label: "设计科研部",
+            employees: [
+                { value: "liulei", label: "刘磊" },
+                { value: "maike", label: "麦克（本地员工）" }
+            ]
+        },
+        engineering: {
+            label: "工程部",
+            employees: [
+                { value: "chenghongbo", label: "程洪波" },
+                { value: "liulei_eng", label: "刘磊" },
+                { value: "pibaoqiang", label: "皮宝强" }
+            ]
+        },
+        hse: {
+            label: "HSE（安监）部",
+            employees: [
+                { value: "tanzhou", label: "谭周" },
+                { value: "sunxiukan", label: "孙秀侃" }
+            ]
+        },
+        materials: {
+            label: "物资部",
+            employees: [
+                { value: "zuodongrui", label: "左东瑞" },
+                { value: "xujun", label: "徐骏" },
+                { value: "yuanyuan", label: "袁源" },
+                { value: "yizhaohui", label: "弋昭辉" },
+                { value: "yangxiaopu", label: "杨晓溥" },
+                { value: "xuweichi", label: "徐卫迟" },
+                { value: "liudema", label: "刘德茂" },
+                { value: "huoqitai", label: "霍麒太" },
+                { value: "zhangzhongqi", label: "张中启" }
+            ]
+        },
+        finance: {
+            label: "财务部",
+            employees: [
+                { value: "caopeilong", label: "曹培龙" },
+                { value: "gaokun", label: "高坤" }
+            ]
+        },
+        self_managed: {
+            label: "自营段兼管2标",
+            employees: [
+                { value: "liuping", label: "刘平" },
+                { value: "liuguohong", label: "刘国宏" },
+                { value: "songpeng", label: "宋朋" },
+                { value: "renjianle", label: "任建乐" },
+                { value: "zhaofushan", label: "赵付山" },
+                { value: "sunhaibin", label: "孙海滨" },
+                { value: "xujianping", label: "徐建平" },
+                { value: "liyuanku", label: "李源库" },
+                { value: "yizhaohui_self", label: "弋昭辉" },
+                { value: "qianhongjiang", label: "钱泓江" },
+                { value: "jiyu", label: "汲雨" },
+                { value: "menglingqin", label: "孟令钦" },
+                { value: "wulan", label: "乌兰" },
+                { value: "lijiangjia", label: "李江加" },
+                { value: "chengjisi", label: "成吉斯" }
+            ]
+        },
+        branch1: {
+            label: "一分指",
+            employees: [
+                { value: "zhaosen", label: "赵森" },
+                { value: "wanglibo", label: "王立波" },
+                { value: "chenwei", label: "陈伟" },
+                { value: "quanwei", label: "全伟" }
+            ]
+        },
+        branch2: {
+            label: "二分指",
+            employees: [
+                { value: "hejiang", label: "何江" },
+                { value: "caozhizhi", label: "曹植植" },
+                { value: "pengxin", label: "彭新" }
+            ]
+        }
+    };
+
+    // 构建员工列表
+    function buildEmployeeList() {
+        const list = [];
+        for (const [deptKey, deptData] of Object.entries(EMPLOYEES)) {
+            for (const emp of deptData.employees) {
+                list.push({
+                    value: emp.value,
+                    label: emp.label,
+                    department: deptKey,
+                    departmentLabel: deptData.label
+                });
+            }
+        }
+        return list;
+    }
+
+    const EMPLOYEE_LIST = buildEmployeeList();
+
+    function showToast(message, isError = false) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = message;
+        toast.style.background = isError ? '#dc2626' : '#10b981';
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // 计算每位员工的详细得分
+    function calculateEmployeeScores(votesData) {
+        const employeeData = {};
+
+        EMPLOYEE_LIST.forEach(emp => {
+            employeeData[emp.value] = {
+                label: emp.label,
+                department: emp.department,
+                departmentLabel: emp.departmentLabel,
+                leader: { scores: [], daily: [], cooperation: [], task: [], attitude: [] },
+                department: { scores: [], daily: [], cooperation: [], task: [], attitude: [] },
+                staff: { scores: [], daily: [], cooperation: [], task: [], attitude: [] }
+            };
+        });
+
+        votesData.forEach(vote => {
+            const empValue = vote.employee;
+            const identity = vote.identity;
+            if (employeeData[empValue] && identity) {
+                const targetGroup = employeeData[empValue][identity];
+                if (targetGroup) {
+                    if (vote.totalScore !== undefined) targetGroup.scores.push(vote.totalScore);
+                    if (vote.scoreDaily !== undefined) targetGroup.daily.push(vote.scoreDaily);
+                    if (vote.scoreCooperation !== undefined) targetGroup.cooperation.push(vote.scoreCooperation);
+                    if (vote.scoreTask !== undefined) targetGroup.task.push(vote.scoreTask);
+                    if (vote.scoreAttitude !== undefined) targetGroup.attitude.push(vote.scoreAttitude);
+                }
+            }
+        });
+
+        const results = [];
+        for (const [empValue, data] of Object.entries(employeeData)) {
+            // 计算各维度加权得分
+            const leaderDailyAvg = data.leader.daily.length > 0 ? data.leader.daily.reduce((a,b) => a+b, 0) / data.leader.daily.length : null;
+            const leaderCoopAvg = data.leader.cooperation.length > 0 ? data.leader.cooperation.reduce((a,b) => a+b, 0) / data.leader.cooperation.length : null;
+            const leaderTaskAvg = data.leader.task.length > 0 ? data.leader.task.reduce((a,b) => a+b, 0) / data.leader.task.length : null;
+            const leaderAttAvg = data.leader.attitude.length > 0 ? data.leader.attitude.reduce((a,b) => a+b, 0) / data.leader.attitude.length : null;
+
+            const deptDailyAvg = data.department.daily.length > 0 ? data.department.daily.reduce((a,b) => a+b, 0) / data.department.daily.length : null;
+            const deptCoopAvg = data.department.cooperation.length > 0 ? data.department.cooperation.reduce((a,b) => a+b, 0) / data.department.cooperation.length : null;
+            const deptTaskAvg = data.department.task.length > 0 ? data.department.task.reduce((a,b) => a+b, 0) / data.department.task.length : null;
+            const deptAttAvg = data.department.attitude.length > 0 ? data.department.attitude.reduce((a,b) => a+b, 0) / data.department.attitude.length : null;
+
+            const staffDailyAvg = data.staff.daily.length > 0 ? data.staff.daily.reduce((a,b) => a+b, 0) / data.staff.daily.length : null;
+            const staffCoopAvg = data.staff.cooperation.length > 0 ? data.staff.cooperation.reduce((a,b) => a+b, 0) / data.staff.cooperation.length : null;
+            const staffTaskAvg = data.staff.task.length > 0 ? data.staff.task.reduce((a,b) => a+b, 0) / data.staff.task.length : null;
+            const staffAttAvg = data.staff.attitude.length > 0 ? data.staff.attitude.reduce((a,b) => a+b, 0) / data.staff.attitude.length : null;
+
+            let dailyWeightedScore = 0, dailyCount = 0;
+            if (leaderDailyAvg !== null) { dailyWeightedScore += leaderDailyAvg * WEIGHTS.leader; dailyCount++; }
+            if (deptDailyAvg !== null) { dailyWeightedScore += deptDailyAvg * WEIGHTS.department; dailyCount++; }
+            if (staffDailyAvg !== null) { dailyWeightedScore += staffDailyAvg * WEIGHTS.staff; dailyCount++; }
+            if (dailyCount === 0) dailyWeightedScore = null;
+
+            let coopWeightedScore = 0, coopCount = 0;
+            if (leaderCoopAvg !== null) { coopWeightedScore += leaderCoopAvg * WEIGHTS.leader; coopCount++; }
+            if (deptCoopAvg !== null) { coopWeightedScore += deptCoopAvg * WEIGHTS.department; coopCount++; }
+            if (staffCoopAvg !== null) { coopWeightedScore += staffCoopAvg * WEIGHTS.staff; coopCount++; }
+            if (coopCount === 0) coopWeightedScore = null;
+
+            let taskWeightedScore = 0, taskCount = 0;
+            if (leaderTaskAvg !== null) { taskWeightedScore += leaderTaskAvg * WEIGHTS.leader; taskCount++; }
+            if (deptTaskAvg !== null) { taskWeightedScore += deptTaskAvg * WEIGHTS.department; taskCount++; }
+            if (staffTaskAvg !== null) { taskWeightedScore += staffTaskAvg * WEIGHTS.staff; taskCount++; }
+            if (taskCount === 0) taskWeightedScore = null;
+
+            let attitudeWeightedScore = 0, attitudeCount = 0;
+            if (leaderAttAvg !== null) { attitudeWeightedScore += leaderAttAvg * WEIGHTS.leader; attitudeCount++; }
+            if (deptAttAvg !== null) { attitudeWeightedScore += deptAttAvg * WEIGHTS.department; attitudeCount++; }
+            if (staffAttAvg !== null) { attitudeWeightedScore += staffAttAvg * WEIGHTS.staff; attitudeCount++; }
+            if (attitudeCount === 0) attitudeWeightedScore = null;
+
+            let finalScore = 0;
+            let hasAnyScore = false;
+            if (dailyWeightedScore !== null) { finalScore += dailyWeightedScore; hasAnyScore = true; }
+            if (coopWeightedScore !== null) { finalScore += coopWeightedScore; hasAnyScore = true; }
+            if (taskWeightedScore !== null) { finalScore += taskWeightedScore; hasAnyScore = true; }
+            if (attitudeWeightedScore !== null) { finalScore += attitudeWeightedScore; hasAnyScore = true; }
+
+            const hasAnyVote = (data.leader.scores.length + data.department.scores.length + data.staff.scores.length) > 0;
+
+            results.push({
+                value: empValue,
+                label: data.label,
+                departmentLabel: data.departmentLabel,
+                finalScore: hasAnyScore ? finalScore : 0,
+                hasAnyVote: hasAnyVote,
+                leaderCount: data.leader.scores.length,
+                deptCount: data.department.scores.length,
+                staffCount: data.staff.scores.length,
+                dailyWeightedScore: dailyWeightedScore,
+                coopWeightedScore: coopWeightedScore,
+                taskWeightedScore: taskWeightedScore,
+                attitudeWeightedScore: attitudeWeightedScore
+            });
+        }
+
+        results.sort((a, b) => {
+            if (a.hasAnyVote && !b.hasAnyVote) return -1;
+            if (!a.hasAnyVote && b.hasAnyVote) return 1;
+            if (a.hasAnyVote && b.hasAnyVote) return b.finalScore - a.finalScore;
+            return a.label.localeCompare(b.label);
+        });
+        
+        return results;
+    }
+
+    function renderDimensionScores(emp) {
+        if (!emp.hasAnyVote) {
+            return '<span style="color:#9ca3af;">暂无评价</span>';
+        }
+        const daily = emp.dailyWeightedScore !== null ? emp.dailyWeightedScore.toFixed(1) : '0';
+        const coop = emp.coopWeightedScore !== null ? emp.coopWeightedScore.toFixed(1) : '0';
+        const task = emp.taskWeightedScore !== null ? emp.taskWeightedScore.toFixed(1) : '0';
+        const attitude = emp.attitudeWeightedScore !== null ? emp.attitudeWeightedScore.toFixed(1) : '0';
+        return `
+            <div class="dimension-scores">
+                <div class="dimension-item"><span class="dimension-label">📋 日常表现:</span> <span class="dimension-value">${daily}</span></div>
+                <div class="dimension-item"><span class="dimension-label">🤝 部门配合:</span> <span class="dimension-value">${coop}</span></div>
+                <div class="dimension-item"><span class="dimension-label">📌 完成任务:</span> <span class="dimension-value">${task}</span></div>
+                <div class="dimension-item"><span class="dimension-label">⚡ 工作态度:</span> <span class="dimension-value">${attitude}</span></div>
+            </div>
+        `;
+    }
+
+    function renderVoteCounts(leaderCount, deptCount, staffCount) {
+        return `
+            <div class="vote-counts">
+                <span class="vote-badge leader">👑 领导 ${leaderCount}</span>
+                <span class="vote-badge department">📋 部门长 ${deptCount}</span>
+                <span class="vote-badge staff">👥 员工 ${staffCount}</span>
+            </div>
+        `;
+    }
+
+    function renderGrade(score, hasAnyVote) {
+        if (!hasAnyVote) return '<span style="color:#9ca3af;">—</span>';
+        const grade = getGrade(score);
+        return `<span class="${grade.className}">${grade.text}</span>`;
+    }
+
+    function renderTable(employeeResults) {
+        const tbody = document.getElementById('tableBody');
+        if (employeeResults.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="no-data">暂无员工数据</td></tr>';
+            return;
+        }
+        let html = '';
+        let rank = 1;
+        let prevScore = null;
+        let actualRank = 1;
+        
+        for (let i = 0; i < employeeResults.length; i++) {
+            const emp = employeeResults[i];
+            if (i > 0 && emp.hasAnyVote && prevScore === emp.finalScore) {
+                // 同名次
+            } else {
+                actualRank = rank;
+            }
+            const scoreDisplay = emp.hasAnyVote ? emp.finalScore.toFixed(1) : '—';
+            const scoreClass = emp.hasAnyVote ? 'score-col' : '';
+            const rankDisplay = emp.hasAnyVote ? actualRank : '—';
+            const voteCountsHtml = renderVoteCounts(emp.leaderCount, emp.deptCount, emp.staffCount);
+            const dimensionScoresHtml = renderDimensionScores(emp);
+            const gradeHtml = renderGrade(emp.finalScore, emp.hasAnyVote);
+            
+            html += `
+                <tr>
+                    <td class="rank-col">${rankDisplay}</td>
+                    <td class="name-col">${emp.label}</td>
+                    <td class="dept-col">${emp.departmentLabel}</td>
+                    <td class="dimension-col">${dimensionScoresHtml}</td>
+                    <td>${voteCountsHtml}</td>
+                    <td class="${scoreClass}">${scoreDisplay}</td>
+                    <td class="grade-col">${gradeHtml}</td>
+                </tr>
+            `;
+            rank++;
+            prevScore = emp.finalScore;
+        }
+        tbody.innerHTML = html;
+    }
+
+    function renderSummary(employeeResults) {
+        const votedEmployees = employeeResults.filter(e => e.hasAnyVote);
+        const totalVotesCount = votedEmployees.reduce((sum, e) => sum + e.leaderCount + e.deptCount + e.staffCount, 0);
+        
+        document.getElementById('votedCount').innerText = votedEmployees.length;
+        document.getElementById('totalVotes').innerText = totalVotesCount;
+        
+        if (votedEmployees.length === 0) {
+            document.getElementById('avgScore').innerText = '0';
+            document.getElementById('highestScore').innerText = '--';
+            return;
+        }
+        const avgScore = votedEmployees.reduce((sum, e) => sum + e.finalScore, 0) / votedEmployees.length;
+        const highest = votedEmployees[0];
+        document.getElementById('avgScore').innerText = avgScore.toFixed(1);
+        document.getElementById('highestScore').innerHTML = `${highest.label} (${highest.finalScore.toFixed(1)}分)`;
+    }
+
+    async function clearAllVotes() {
+        const clearBtn = document.getElementById('clearAllBtn');
+        clearBtn.disabled = true;
+        clearBtn.textContent = '清空中...';
+        try {
+            const snapshot = await getDocs(collection(db, "votes"));
+            if (snapshot.empty) {
+                showToast('当前没有数据需要清空', false);
+                clearBtn.disabled = false;
+                clearBtn.textContent = '🗑️ 清空所有数据';
+                return;
+            }
+            const batch = writeBatch(db);
+            snapshot.forEach(doc => { batch.delete(doc.ref); });
+            await batch.commit();
+            showToast(`✅ 已成功清空 ${snapshot.size} 条投票数据`, false);
+        } catch (error) {
+            console.error("清空失败:", error);
+            showToast('❌ 清空失败，请检查网络或权限设置', true);
+        } finally {
+            clearBtn.disabled = false;
+            clearBtn.textContent = '🗑️ 清空所有数据';
+        }
+    }
+
+    function confirmClear() {
+        if (confirm('⚠️ 确定要清空所有投票数据吗？此操作不可撤销。')) {
+            clearAllVotes();
+        }
+    }
+
+    let allVotes = [];
+    onSnapshot(votesQuery, (snapshot) => {
+        const votesData = [];
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            votesData.push({
+                id: doc.id,
+                identity: data.identity,
+                department: data.department,
+                employee: data.employee,
+                totalScore: data.totalScore,
+                scoreDaily: data.scoreDaily,
+                scoreCooperation: data.scoreCooperation,
+                scoreTask: data.scoreTask,
+                scoreAttitude: data.scoreAttitude,
+                timestamp: data.timestamp
+            });
+        });
+        allVotes = votesData;
+        const employeeResults = calculateEmployeeScores(allVotes);
+        renderTable(employeeResults);
+        renderSummary(employeeResults);
+        const now = new Date();
+        document.getElementById('refreshTime').innerHTML = `最后更新: ${now.toLocaleString()}`;
+    }, (error) => {
+        console.error("监听失败:", error);
+        document.getElementById('tableBody').innerHTML = '<tr><td colspan="7" class="no-data">⚠️ 数据连接失败，请检查网络</td></tr>';
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', confirmClear);
+</script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>中国路桥吉尔吉斯巴尔斯空-别迭里口岸公路项目总指挥部 | 员工打分系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            max-width: 900px;
+            width: 100%;
+            padding: 2rem 2rem 2.2rem;
+            transition: transform 0.2s ease;
+        }
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #b2221c;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, #b2221c, #e2b53c, #b2221c);
+            width: 80px;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+        .question-block {
+            margin-bottom: 1.5rem;
+        }
+        .label {
+            font-weight: 700;
+            color: #1e3a4d;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        .radio-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #b2221c;
+        }
+        .identity-badge {
+            margin-top: 0.6rem;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.8rem;
+            background: #eef2ff;
+            display: inline-block;
+            border-radius: 30px;
+            color: #2563eb;
+        }
+        select, .employee-group {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        select:focus {
+            outline: none;
+            border-color: #b2221c;
+            box-shadow: 0 0 0 3px rgba(178,34,28,0.2);
+        }
+        .employee-options {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1.5rem;
+            border: 1px solid #e2e8f0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .employee-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #1e293b;
+            min-width: 100px;
+        }
+        .employee-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #b2221c;
+        }
+        .dimension-group {
+            background: #f8fafc;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 0.8rem;
+        }
+        .dimension-item {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .dimension-item:last-child {
+            margin-bottom: 0;
+        }
+        .dimension-name {
+            width: 170px;
+            font-weight: 600;
+            color: #1e3a4d;
+            font-size: 0.9rem;
+        }
+        .dimension-input {
+            flex: 1;
+            min-width: 120px;
+        }
+        .dimension-input input {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.8rem;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            font-family: inherit;
+            text-align: center;
+        }
+        .dimension-input input:focus {
+            outline: none;
+            border-color: #b2221c;
+            box-shadow: 0 0 0 3px rgba(178,34,28,0.2);
+        }
+        .dimension-max {
+            font-size: 0.7rem;
+            color: #6c757d;
+            width: 60px;
+        }
+        .score-summary {
+            background: #eef2ff;
+            padding: 0.6rem 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .scoring-guide {
+            background: #fef9e3;
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e2b53c;
+        }
+        .guide-title {
+            font-weight: 700;
+            color: #7c5c1e;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .guide-category {
+            margin-bottom: 0.8rem;
+        }
+        .guide-category-title {
+            font-weight: 700;
+            color: #b2221c;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            background: #fff6e0;
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        .guide-level {
+            margin: 0.3rem 0 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: #5a5a5a;
+        }
+        .guide-level span {
+            font-weight: 600;
+            color: #1e3a4d;
+        }
+        .info-weight {
+            background: #fef9e3;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            margin: 0.5rem 0 1rem;
+            border-left: 4px solid #e2b53c;
+            color: #7c5c1e;
+        }
+        button {
+            background: #b2221c;
+            color: white;
+            border: none;
+            padding: 0.9rem 0;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(178,34,28,0.3);
+        }
+        button:hover {
+            background: #8b1a15;
+            transform: scale(0.98);
+        }
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .message {
+            margin-top: 1.2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 0.6rem;
+            border-radius: 60px;
+            background: #f8fafc;
+            color: #2d3e50;
+        }
+        .footer-note {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #6c757d;
+            margin-top: 1.5rem;
+            border-top: 1px solid #e9ecef;
+            padding-top: 1rem;
+        }
+        .hidden {
+            display: none;
+        }
+        @media (max-width: 640px) {
+            .card { padding: 1.5rem; }
+            h1 { font-size: 1rem; }
+            .dimension-name { width: 140px; font-size: 0.8rem; }
+            .dimension-item { gap: 0.5rem; }
+            .radio-group { gap: 0.8rem; }
+            .employee-options { gap: 0.5rem; max-height: 150px; }
+            .employee-option { min-width: 80px; font-size: 0.8rem; }
+            .guide-level { font-size: 0.7rem; margin-left: 0.4rem; }
+            .guide-category-title { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="title-wrapper">
+        <h1>中国路桥吉尔吉斯巴尔斯空-别迭里口岸公路项目总指挥部</h1>
+        <div style="font-size:1rem; font-weight:600; color:#2c5f8a;">员工履职综合评价</div>
+        <div class="divider"></div>
+        <div style="font-size:0.7rem; color:#4b6a8b; margin-top:6px;">客观公正 · 多维评价 · 权重科学</div>
+    </div>
+
+    <!-- 身份选择 -->
+    <div class="question-block">
+        <div class="label">👤 您的身份 <span style="color:#b2221c;">*</span></div>
+        <div class="radio-group" id="identityGroup">
+            <label class="radio-option">
+                <input type="radio" name="identity" value="leader"> 项目领导（权重 40%）
+            </label>
+            <label class="radio-option">
+                <input type="radio" name="identity" value="department"> 部门长（权重 30%）
+            </label>
+            <label class="radio-option">
+                <input type="radio" name="identity" value="staff"> 普通员工（权重 30%）
+            </label>
+        </div>
+        <div class="identity-badge" id="weightHint">⚖️ 选中身份后自动匹配打分权重</div>
+    </div>
+
+    <!-- 被评价人部门 -->
+    <div class="question-block">
+        <div class="label">🏢 被评价人所在部门 <span style="color:#b2221c;">*</span></div>
+        <select id="departmentSelect">
+            <option value="" disabled selected>请选择部门</option>
+            <option value="project_leader">项目领导</option>
+            <option value="general_office">综合办</option>
+            <option value="design_research">设计科研部</option>
+            <option value="engineering">工程部</option>
+            <option value="hse">HSE（安监）部</option>
+            <option value="materials">物资部</option>
+            <option value="finance">财务部</option>
+            <option value="self_managed">自营段兼管2标</option>
+            <option value="branch1">一分指</option>
+            <option value="branch2">二分指</option>
+        </select>
+    </div>
+
+    <!-- 被评价人姓名（动态显示） -->
+    <div class="question-block" id="employeeBlock" style="display:none;">
+        <div class="label">👨‍💻 被评价人 <span style="color:#b2221c;">*</span></div>
+        <div class="employee-options" id="employeeOptions">
+            <!-- 动态生成员工选项 -->
+        </div>
+    </div>
+
+    <!-- 四维度评分 -->
+    <div class="question-block">
+        <div class="label">📋 评分维度（每项满分25分）<span style="color:#b2221c;">*</span></div>
+        <div class="dimension-group">
+            <div class="dimension-item">
+                <div class="dimension-name">员工日常表现</div>
+                <div class="dimension-input">
+                    <input type="number" id="scoreDaily" min="0" max="25" value="0" step="1">
+                </div>
+                <div class="dimension-max">/ 25分</div>
+            </div>
+            <div class="dimension-item">
+                <div class="dimension-name">与其他部门的配合情况</div>
+                <div class="dimension-input">
+                    <input type="number" id="scoreCooperation" min="0" max="25" value="0" step="1">
+                </div>
+                <div class="dimension-max">/ 25分</div>
+            </div>
+            <div class="dimension-item">
+                <div class="dimension-name">完成领导布置工作情况</div>
+                <div class="dimension-input">
+                    <input type="number" id="scoreTask" min="0" max="25" value="0" step="1">
+                </div>
+                <div class="dimension-max">/ 25分</div>
+            </div>
+            <div class="dimension-item">
+                <div class="dimension-name">对待工作的积极程度</div>
+                <div class="dimension-input">
+                    <input type="number" id="scoreAttitude" min="0" max="25" value="0" step="1">
+                </div>
+                <div class="dimension-max">/ 25分</div>
+            </div>
+        </div>
+        <div class="score-summary" id="scoreSummary">总分：0 分（满分 100 分）</div>
+        
+        <!-- 打分说明 -->
+        <div class="scoring-guide">
+            <div class="guide-title">📖 打分参考说明</div>
+            
+            <div class="guide-category">
+                <div class="guide-category-title">一、员工日常表现（25分）</div>
+                <div class="guide-level"><span>22-25分：</span>工作认真负责，纪律性强，无明显失误，能够主动完成工作任务，整体表现优秀。</div>
+                <div class="guide-level"><span>18-21分：</span>能够较好完成本职工作，工作较为稳定，偶有小问题但不影响整体工作。</div>
+                <div class="guide-level"><span>14-17分：</span>基本完成工作任务，但存在一定不足，需要提醒或督促。</div>
+                <div class="guide-level"><span>0-13分：</span>工作责任心较差，存在较多问题或明显失误，对部门工作造成一定影响。</div>
+            </div>
+            
+            <div class="guide-category">
+                <div class="guide-category-title">二、与其他部门的配合情况（25分）</div>
+                <div class="guide-level"><span>22-25分：</span>沟通协调能力强，能够主动配合其他部门工作，团队协作意识突出。</div>
+                <div class="guide-level"><span>18-21分：</span>能够正常配合其他部门开展工作，整体协作情况较好。</div>
+                <div class="guide-level"><span>14-17分：</span>能够完成基本配合工作，但沟通效率或协作意识一般。</div>
+                <div class="guide-level"><span>0-13分：</span>配合意识较差，沟通不积极，影响部门间工作衔接。</div>
+            </div>
+            
+            <div class="guide-category">
+                <div class="guide-category-title">三、完成领导布置工作情况（25分）</div>
+                <div class="guide-level"><span>22-25分：</span>能够高质量、高效率完成领导交办工作，执行力强，无明显遗漏。</div>
+                <div class="guide-level"><span>18-21分：</span>能够按要求完成大部分工作任务，整体执行情况较好。</div>
+                <div class="guide-level"><span>14-17分：</span>能够完成基本工作，但存在效率较低、需反复提醒等情况。</div>
+                <div class="guide-level"><span>0-13分：</span>工作完成情况较差，经常出现拖延、遗漏或未落实情况。</div>
+            </div>
+            
+            <div class="guide-category">
+                <div class="guide-category-title">四、对待工作的积极程度（25分）</div>
+                <div class="guide-level"><span>22-25分：</span>工作态度积极主动，责任意识强，能够主动承担工作任务。</div>
+                <div class="guide-level"><span>18-21分：</span>工作态度较认真，能够正常完成岗位工作。</div>
+                <div class="guide-level"><span>14-17分：</span>工作主动性一般，存在被动完成工作的情况。</div>
+                <div class="guide-level"><span>0-13分：</span>工作积极性较差，责任意识不足，存在消极应付情况。</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-weight" id="weightInfoBox">
+        💡 提示：请先选择您的身份，不同身份的打分将对最终结果产生不同权重影响。
+    </div>
+
+    <button id="submitBtn">✓ 提交综合评价</button>
+    <div id="statusMsg" class="message">🔒 匿名评价 | 权重自动计入系统</div>
+    <div class="footer-note">📊 所有评分均采用加权计算，确保公正反映各层级声音</div>
+</div>
+
+<script type="module">
+    // ========== Firebase 配置 ==========
+    const firebaseConfig = {
+        apiKey: "AIzaSyBu57UCpbKdMFa3nnbyR_MHzWWot8ffHcw",
+        authDomain: "score-system-cfbed.firebaseapp.com",
+        projectId: "score-system-cfbed",
+        storageBucket: "score-system-cfbed.firebasestorage.app",
+        messagingSenderId: "259922873912",
+        appId: "1:259922873912:web:d073f957132fc300c620cd",
+        measurementId: "G-2672W1ZYG8"
+    };
+    // ==================================
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 身份权重映射
+    const weightMap = {
+        leader: 0.40,
+        department: 0.30,
+        staff: 0.30
+    };
+    const identityNameMap = {
+        leader: "项目领导",
+        department: "部门长",
+        staff: "普通员工"
+    };
+
+    // 部门和员工映射（合并综合办，仅从前指综合办删除刘平）
+    const employeeMap = {
+        project_leader: {
+            label: "项目领导",
+            employees: [
+                { value: "caiyu", label: "蔡煜" },
+                { value: "jiaqijun", label: "贾其军" },
+                { value: "wangchong", label: "王冲" },
+                { value: "chengxiaolai", label: "程晓来" },
+                { value: "zuodongrui_leader", label: "左东瑞" },
+                { value: "liuping_leader", label: "刘平" }
+            ]
+        },
+        general_office: {
+            label: "综合办",
+            employees: [
+                // 原首都综合办
+                { value: "jiezhen", label: "洁珍" },
+                { value: "wumin", label: "吴敏" },
+                { value: "liuju", label: "刘炬" },
+                { value: "jiaka", label: "加卡（本地员工）" },
+                { value: "zhouming", label: "周明" },
+                { value: "sundaifu", label: "孙代富" },
+                // 原前指综合办（已删除刘平）
+                { value: "zhaojunbo", label: "赵俊博" },
+                { value: "yuaancheng", label: "喻安成" },
+                { value: "lixin", label: "李欣（本地员工）" },
+                { value: "xiaolan", label: "小兰（本地员工）" },
+                { value: "caoxiongtao", label: "曹雄涛" }
+            ]
+        },
+        design_research: {
+            label: "设计科研部",
+            employees: [
+                { value: "liulei", label: "刘磊" },
+                { value: "maike", label: "麦克（本地员工）" }
+            ]
+        },
+        engineering: {
+            label: "工程部",
+            employees: [
+                { value: "chenghongbo", label: "程洪波" },
+                { value: "liulei_eng", label: "刘磊" },
+                { value: "pibaoqiang", label: "皮宝强" }
+            ]
+        },
+        hse: {
+            label: "HSE（安监）部",
+            employees: [
+                { value: "tanzhou", label: "谭周" },
+                { value: "sunxiukan", label: "孙秀侃" }
+            ]
+        },
+        materials: {
+            label: "物资部",
+            employees: [
+                { value: "zuodongrui", label: "左东瑞" },
+                { value: "xujun", label: "徐骏" },
+                { value: "yuanyuan", label: "袁源" },
+                { value: "yizhaohui", label: "弋昭辉" },
+                { value: "yangxiaopu", label: "杨晓溥" },
+                { value: "xuweichi", label: "徐卫迟" },
+                { value: "liudema", label: "刘德茂" },
+                { value: "huoqitai", label: "霍麒太" },
+                { value: "zhangzhongqi", label: "张中启" }
+            ]
+        },
+        finance: {
+            label: "财务部",
+            employees: [
+                { value: "caopeilong", label: "曹培龙" },
+                { value: "gaokun", label: "高坤" }
+            ]
+        },
+        self_managed: {
+            label: "自营段兼管2标",
+            employees: [
+                { value: "liuping", label: "刘平" },
+                { value: "liuguohong", label: "刘国宏" },
+                { value: "songpeng", label: "宋朋" },
+                { value: "renjianle", label: "任建乐" },
+                { value: "zhaofushan", label: "赵付山" },
+                { value: "sunhaibin", label: "孙海滨" },
+                { value: "xujianping", label: "徐建平" },
+                { value: "liyuanku", label: "李源库" },
+                { value: "yizhaohui_self", label: "弋昭辉" },
+                { value: "qianhongjiang", label: "钱泓江" },
+                { value: "jiyu", label: "汲雨" },
+                { value: "menglingqin", label: "孟令钦" },
+                { value: "wulan", label: "乌兰" },
+                { value: "lijiangjia", label: "李江加" },
+                { value: "chengjisi", label: "成吉斯" }
+            ]
+        },
+        branch1: {
+            label: "一分指",
+            employees: [
+                { value: "zhaosen", label: "赵森" },
+                { value: "wanglibo", label: "王立波" },
+                { value: "chenwei", label: "陈伟" },
+                { value: "quanwei", label: "全伟" }
+            ]
+        },
+        branch2: {
+            label: "二分指",
+            employees: [
+                { value: "hejiang", label: "何江" },
+                { value: "caozhizhi", label: "曹植植" },
+                { value: "pengxin", label: "彭新" }
+            ]
+        }
+    };
+
+    // 获取DOM元素
+    const radioLeader = document.querySelector('input[value="leader"]');
+    const radioDept = document.querySelector('input[value="department"]');
+    const radioStaff = document.querySelector('input[value="staff"]');
+    const weightHint = document.getElementById('weightHint');
+    const weightInfoBox = document.getElementById('weightInfoBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const departmentSelect = document.getElementById('departmentSelect');
+    const employeeBlock = document.getElementById('employeeBlock');
+    const employeeOptionsDiv = document.getElementById('employeeOptions');
+
+    // 维度输入框
+    const scoreDaily = document.getElementById('scoreDaily');
+    const scoreCooperation = document.getElementById('scoreCooperation');
+    const scoreTask = document.getElementById('scoreTask');
+    const scoreAttitude = document.getElementById('scoreAttitude');
+    const scoreSummary = document.getElementById('scoreSummary');
+
+    let selectedIdentity = null;
+    let selectedDepartment = null;
+    let selectedEmployee = null;
+    let selectedEmployeeLabel = null;
+
+    // 更新总分显示
+    function updateTotalScore() {
+        const daily = parseInt(scoreDaily.value) || 0;
+        const cooperation = parseInt(scoreCooperation.value) || 0;
+        const task = parseInt(scoreTask.value) || 0;
+        const attitude = parseInt(scoreAttitude.value) || 0;
+        const total = daily + cooperation + task + attitude;
+        scoreSummary.textContent = `总分：${total} 分（满分 100 分）`;
+        
+        if (daily > 25 || cooperation > 25 || task > 25 || attitude > 25 ||
+            daily < 0 || cooperation < 0 || task < 0 || attitude < 0) {
+            scoreSummary.style.color = '#b91c1c';
+            scoreSummary.style.background = '#fee2e2';
+        } else {
+            scoreSummary.style.color = '#1e3a8a';
+            scoreSummary.style.background = '#eef2ff';
+        }
+    }
+
+    // 监听维度输入变化
+    scoreDaily.addEventListener('input', updateTotalScore);
+    scoreCooperation.addEventListener('input', updateTotalScore);
+    scoreTask.addEventListener('input', updateTotalScore);
+    scoreAttitude.addEventListener('input', updateTotalScore);
+
+    function clampInput(input, max) {
+        let val = parseInt(input.value);
+        if (isNaN(val)) val = 0;
+        if (val > max) input.value = max;
+        if (val < 0) input.value = 0;
+        updateTotalScore();
+    }
+    
+    scoreDaily.addEventListener('blur', () => clampInput(scoreDaily, 25));
+    scoreCooperation.addEventListener('blur', () => clampInput(scoreCooperation, 25));
+    scoreTask.addEventListener('blur', () => clampInput(scoreTask, 25));
+    scoreAttitude.addEventListener('blur', () => clampInput(scoreAttitude, 25));
+
+    function updateIdentityUI() {
+        if (selectedIdentity) {
+            const weightPercent = (weightMap[selectedIdentity] * 100);
+            const identityCn = identityNameMap[selectedIdentity];
+            weightHint.innerHTML = `✅ 当前身份：${identityCn} · 权重 ${weightPercent}% · 评分将按此权重计入加权总分`;
+            weightInfoBox.innerHTML = `📌 您正在以【${identityCn}】身份进行评价，权重占比 ${weightPercent}%。您的评分将乘以 ${weightPercent} 后计入项目加权总分。`;
+        } else {
+            weightHint.innerHTML = `⚖️ 请先选择您的身份，系统将自动匹配打分权重。`;
+            weightInfoBox.innerHTML = `💡 请先选择您的身份，不同身份的打分将对最终结果产生不同权重影响。`;
+        }
+    }
+
+    radioLeader.addEventListener('change', (e) => { if(e.target.checked) { selectedIdentity = 'leader'; updateIdentityUI(); } });
+    radioDept.addEventListener('change', (e) => { if(e.target.checked) { selectedIdentity = 'department'; updateIdentityUI(); } });
+    radioStaff.addEventListener('change', (e) => { if(e.target.checked) { selectedIdentity = 'staff'; updateIdentityUI(); } });
+
+    departmentSelect.addEventListener('change', (e) => {
+        selectedDepartment = e.target.value;
+        if (selectedDepartment && employeeMap[selectedDepartment]) {
+            employeeBlock.style.display = 'block';
+            const department = employeeMap[selectedDepartment];
+            const employees = department.employees;
+            employeeOptionsDiv.innerHTML = '';
+            employees.forEach(emp => {
+                const label = document.createElement('label');
+                label.className = 'employee-option';
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'employee';
+                radio.value = emp.value;
+                radio.addEventListener('change', () => {
+                    if (radio.checked) {
+                        selectedEmployee = emp.value;
+                        selectedEmployeeLabel = emp.label;
+                    }
+                });
+                label.appendChild(radio);
+                label.appendChild(document.createTextNode(emp.label));
+                employeeOptionsDiv.appendChild(label);
+            });
+            selectedEmployee = null;
+            selectedEmployeeLabel = null;
+        } else {
+            employeeBlock.style.display = 'none';
+            selectedEmployee = null;
+            selectedEmployeeLabel = null;
+        }
+    });
+
+    function getDimensionScores() {
+        return {
+            daily: parseInt(scoreDaily.value) || 0,
+            cooperation: parseInt(scoreCooperation.value) || 0,
+            task: parseInt(scoreTask.value) || 0,
+            attitude: parseInt(scoreAttitude.value) || 0
+        };
+    }
+
+    function validateScores(scores) {
+        const values = [scores.daily, scores.cooperation, scores.task, scores.attitude];
+        for (let val of values) {
+            if (isNaN(val) || val < 0 || val > 25) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    submitBtn.addEventListener('click', async () => {
+        if (!selectedIdentity) {
+            statusMsg.innerHTML = '⚠️ 请先选择您的身份（项目领导/部门长/普通员工）';
+            statusMsg.style.background = '#fff0f0';
+            statusMsg.style.color = '#b91c1c';
+            return;
+        }
+
+        if (!selectedDepartment) {
+            statusMsg.innerHTML = '⚠️ 请选择被评价人所在部门';
+            statusMsg.style.background = '#fff0f0';
+            statusMsg.style.color = '#b91c1c';
+            return;
+        }
+
+        if (!selectedEmployee) {
+            statusMsg.innerHTML = '⚠️ 请选择被评价人';
+            statusMsg.style.background = '#fff0f0';
+            statusMsg.style.color = '#b91c1c';
+            return;
+        }
+
+        const scores = getDimensionScores();
+        if (!validateScores(scores)) {
+            statusMsg.innerHTML = '⚠️ 请确保每个维度的分数在 0-25 分之间';
+            statusMsg.style.background = '#fff0f0';
+            statusMsg.style.color = '#b91c1c';
+            return;
+        }
+
+        const totalScore = scores.daily + scores.cooperation + scores.task + scores.attitude;
+        
+        const departmentData = employeeMap[selectedDepartment];
+        const departmentLabel = departmentData.label;
+        
+        const weight = weightMap[selectedIdentity];
+        const weightedScore = totalScore * weight;
+        const identityLabel = identityNameMap[selectedIdentity];
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = '提交中...';
+
+        try {
+            await addDoc(collection(db, "votes"), {
+                identity: selectedIdentity,
+                identityLabel: identityLabel,
+                department: selectedDepartment,
+                departmentLabel: departmentLabel,
+                employee: selectedEmployee,
+                employeeLabel: selectedEmployeeLabel,
+                scoreDaily: scores.daily,
+                scoreCooperation: scores.cooperation,
+                scoreTask: scores.task,
+                scoreAttitude: scores.attitude,
+                totalScore: totalScore,
+                weight: weight,
+                weightedScore: Number(weightedScore.toFixed(4)),
+                timestamp: serverTimestamp()
+            });
+            statusMsg.innerHTML = '✅ 评价已提交！感谢您的参与，您的意见已加权计入系统。';
+            statusMsg.style.background = '#e6f7e6';
+            statusMsg.style.color = '#166534';
+            
+            // 重置评分输入框
+            scoreDaily.value = 0;
+            scoreCooperation.value = 0;
+            scoreTask.value = 0;
+            scoreAttitude.value = 0;
+            updateTotalScore();
+            
+        } catch (error) {
+            console.error("提交失败:", error);
+            statusMsg.innerHTML = '❌ 提交失败，请检查网络或稍后重试。';
+            statusMsg.style.background = '#ffe6e5';
+            statusMsg.style.color = '#9b2c1d';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '✓ 提交综合评价';
+            setTimeout(() => {
+                if (statusMsg.innerHTML.includes('成功') || statusMsg.innerHTML.includes('失败')) {
+                    setTimeout(() => {
+                        if(statusMsg.innerHTML.includes('成功') || statusMsg.innerHTML.includes('失败')){
+                            statusMsg.innerHTML = '🔒 匿名评价 | 权重自动计入系统';
+                            statusMsg.style.background = '#f8fafc';
+                            statusMsg.style.color = '#2d3e50';
+                        }
+                    }, 2500);
+                }
+            }, 3000);
+        }
+    });
+    
+    updateTotalScore();
+</script>
+</body>
+</html>
